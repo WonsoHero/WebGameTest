@@ -149,7 +149,7 @@ function endTouch(e){if(e.pointerType==='mouse'||activeTouch!==e.pointerId)retur
 for(const type of ['pointerup','pointercancel','lostpointercapture','pointerleave'])board.addEventListener(type,e=>{if(e.pointerType!=='mouse'&&!e.isPrimary)e.stopImmediatePropagation()},true);
 board.addEventListener('pointerup',endTouch);board.addEventListener('pointercancel',endTouch);board.addEventListener('lostpointercapture',endTouch);window.addEventListener('blur',()=>{activeTouch=null});
 board.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')return;let r=board.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom ){window.__ptLeave();e.stopImmediatePropagation()}},true);
-const ID="p9",KEY="caterpillar-playtest-v1";
+const ID="p9",KEY="prototype-playtest-abc-v3";
 function slim(o){return Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>v===null||['number','string','boolean'].includes(typeof v)))}
 function compactRun(r){return {...slim(r),stats:slim(r.stats),start:r.start||r.initialSettings,end:r.end||r.settings}}
 function collect(){const s=window.__p9.state(),m=s.profile;return {phase:s.phase,current:slim(s.stats),runs:m.runs,best:m.best,total:m.total,ranks:m.ranks,records:(m.records||[]).map(compactRun),previews:(s.previews||[]).map(compactRun)}}
